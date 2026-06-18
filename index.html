@@ -1,26 +1,53 @@
 <!DOCTYPE html>
-<html lang="en">
+<!-- Bilingual privacy page. The sibling file at /ar/index.html must stay in
+     sync with this one; the ONLY differences are the <html> attributes
+     (data-lang/lang/dir) and the two toggle-link hrefs. -->
+<html data-lang="en" lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Privacy Policy — RepVisit Pro</title>
 <style>
   body { font-family: -apple-system, Segoe UI, Roboto, Arial, sans-serif;
-         max-width: 760px; margin: 40px auto; padding: 0 20px; line-height: 1.6;
+         max-width: 760px; margin: 0 auto; padding: 64px 20px 48px; line-height: 1.6;
          color: #1a1a1a; }
   h1 { font-size: 1.8rem; }
   h2 { font-size: 1.25rem; margin-top: 2rem; }
   hr { border: none; border-top: 1px solid #ddd; margin: 2rem 0; }
   .meta { color: #555; }
-  ul { padding-left: 1.2rem; }
+  ul { padding-inline-start: 1.2rem; padding-inline-end: 0; }
   li { margin: 0.4rem 0; }
   a { color: #0b62d6; }
   .brand { display: flex; align-items: center; gap: 16px; margin-bottom: 0.5rem; }
   .brand img { width: 72px; height: 72px; border-radius: 16px; }
   .brand .name { font-size: 1.05rem; font-weight: 600; color: #555; }
+
+  /* Language toggle — pinned to the top inline-end corner, so it sits at the
+     top-right in English (LTR) and the top-left in Arabic (RTL). */
+  .lang-toggle { position: fixed; top: 14px; inset-inline-end: 14px; z-index: 10;
+    display: inline-flex; gap: 2px; padding: 3px; font-size: 0.85rem;
+    background: #eef1f5; border: 1px solid #dde2e8; border-radius: 999px;
+    box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+  .lang-toggle a { text-decoration: none; color: #455; line-height: 1;
+    padding: 6px 13px; border-radius: 999px; }
+  [data-lang="en"] .lang-toggle a[data-set="en"],
+  [data-lang="ar"] .lang-toggle a[data-set="ar"] { background: #0b62d6;
+    color: #fff; font-weight: 600; }
+
+  /* Show only the active language. */
+  [data-lang="en"] #ar { display: none; }
+  [data-lang="ar"] #en { display: none; }
 </style>
 </head>
 <body>
+
+<nav class="lang-toggle" aria-label="Language / اللغة">
+  <a data-set="en" href="./" hreflang="en">English</a>
+  <a data-set="ar" href="ar/" hreflang="ar">العربية</a>
+</nav>
+
+<!-- ============================ ENGLISH ============================ -->
+<section id="en" lang="en" dir="ltr">
 
 <div class="brand">
   <img src="app_logo.png" alt="RepVisit Pro logo">
@@ -202,6 +229,238 @@ above and, where appropriate, notify you in the App.</p>
 <h2>13. Contact us</h2>
 <p>Questions about this policy or your data?<br>
 <strong>VanGiza</strong> — <strong><a href="mailto:support@vangiza.nl">support@vangiza.nl</a></strong></p>
+
+</section>
+
+<!-- ============================ ARABIC ============================ -->
+<section id="ar" lang="ar" dir="rtl">
+
+<div class="brand">
+  <img src="app_logo.png" alt="شعار ريب فيزيت برو">
+  <span class="name">ريب فيزيت برو · من VanGiza</span>
+</div>
+
+<h1>سياسة الخصوصية — ريب فيزيت برو</h1>
+<p class="meta"><strong>آخر تحديث: 17 يونيو 2026</strong></p>
+
+<p>ريب فيزيت برو ("التطبيق"، "نحن") هو مدير عمل ميداني يعمل على جهازك أولًا، مخصّص
+لمندوبي المبيعات الطبية. توضّح هذه السياسة البيانات التي يتعامل معها التطبيق وأسبابها
+وخياراتك. وتنطبق على تطبيقات ريب فيزيت برو للهواتف على نظامَي Android و iOS.</p>
+
+<p><strong>المطوّر:</strong> VanGiza<br>
+<strong>التواصل:</strong> <a href="mailto:support@vangiza.nl">support@vangiza.nl</a></p>
+
+<hr>
+
+<h2>1. نهجنا: محليّ أولًا بالتصميم</h2>
+<p>صُمّم ريب فيزيت برو بحيث تبقى بيانات عملك <strong>على جهازك</strong> افتراضيًا.
+المعلومات التجارية التي تُدخلها — العيادات، الأطباء، الزيارات، المبيعات، الأهداف، الديون،
+العيّنات، المنتجات، وخطتك الأسبوعية — تُخزَّن في قاعدة بيانات محلية على هاتفك.</p>
+<p><strong>نحن لا نُشغّل خوادم خاصة بنا.</strong> لا تُرفع بياناتك التجارية إلى أي خادم
+نتحكّم به. لا نعرض إعلانات، ولا نستخدم أي أدوات تحليلات أو تتبّع تابعة لأطراف ثالثة، ولا
+نبيع بياناتك الشخصية أو نؤجّرها لأي جهة.</p>
+
+<hr>
+
+<h2>2. البيانات التي نجمعها، ولماذا</h2>
+<ul>
+  <li><strong>بريد حساب Google</strong> — يُقرأ فقط إذا ربطت النسخ الاحتياطي على Google
+  Drive، ويُعرض داخل التطبيق كاسمٍ للحساب المرتبط بالنسخ الاحتياطي. يُخزَّن على جهازك
+  كاسم فقط؛ ولا يُرسَل إلى أي خادم نُشغّله.</li>
+  <li><strong>معرّف حساب Google الثابت</strong> — عند ربط النسخ الاحتياطي أو شراء Pro،
+  يستخدمه RevenueCat كمعرّف المستخدم (App User ID) لربط اشتراكك عبر أجهزتك. يُرسَل إلى
+  RevenueCat.</li>
+  <li><strong>معرّف الجهاز لكل تثبيت</strong> — يُنشأ عند استخدامك للتطبيق، لتنظيم استخدام
+  حسابك على جهاز واحد. يُخزَّن على جهازك وضمن بيانات النسخة الاحتياطية في Google Drive
+  الخاص بك.</li>
+  <li><strong>حالة الاشتراك والشراء</strong> — عند شراء Pro أو إدارته، لمنح صلاحية Pro
+  والتحقق منها ومعالجة إيصالات المتجر. يديرها RevenueCat و Google Play Billing.</li>
+  <li><strong>الموقع (التقريبي/الدقيق)</strong> — فقط عندما تختار وسم موقع عيادة أو زيارة،
+  وبإذنك فقط. تُحفَظ الإحداثيات <strong>على جهازك فقط</strong> — ولا تُرسَل إلينا أو تُنسَخ
+  احتياطيًا أو تُصدَّر أو تُسجَّل.</li>
+  <li><strong>الصور</strong> — عند إضافة صورة منتج أو صورة شخصية، لعرضها داخل التطبيق.
+  تُخزَّن على جهازك (وفي نسختك الاحتياطية إن فعّلتها).</li>
+  <li><strong>محتوى عملك</strong> — العيادات والأطباء والزيارات والمبيعات التي تُدخلها.
+  تُخزَّن على جهازك؛ وتُضمَّن في نسختك الاحتياطية السحابية <strong>الخاصة بك</strong> فقط
+  إن فعّلتها (انظر القسم 4).</li>
+</ul>
+<p>إذا لم تربط النسخ الاحتياطي ولم تشترِ Pro مطلقًا، يعمل التطبيق دون اتصال بالكامل ولا
+نجمع <strong>أي معلومات شخصية</strong> عنك.</p>
+
+<hr>
+
+<h2>3. ما لا نفعله</h2>
+<ul>
+  <li><strong>لا</strong> نُشغّل خوادم خاصة بنا؛ ولا تُرسَل بياناتك إلى خادم نتحكّم به.</li>
+  <li><strong>لا</strong> نجمع تحليلات أو تتبّع استخدام أو معرّفات إعلانية.</li>
+  <li><strong>لا</strong> نُضمّن أي أدوات إعلانات أو تتبّع تابعة لأطراف ثالثة.</li>
+  <li><strong>لا</strong> نبيع بياناتك الشخصية أو نؤجّرها أو نتاجر بها.</li>
+  <li><strong>لا</strong> نرفع عياداتك أو أطباءك أو زياراتك أو مبيعاتك إلى أي مكان عدا
+  نسختك الاحتياطية السحابية الخاصة، إن فعّلتها.</li>
+  <li><strong>لا</strong> نطّلع على محتوى نسختك الاحتياطية السحابية.</li>
+</ul>
+
+<hr>
+
+<h2>4. النسخ الاحتياطي السحابي (اختياري)</h2>
+<p>إذا فعّلت النسخ الاحتياطي، يحفظ ريب فيزيت برو نسخة من بياناتك في <strong>Google Drive
+الخاص بك</strong>، داخل مجلد بيانات التطبيق الخاص (<code>appDataFolder</code>). يطلب
+التطبيق صلاحية <code>drive.appdata</code> فقط، والتي تقصر وصوله على النسخة الاحتياطية التي
+ينشئها — فلا <strong>يمكنه رؤية ملفاتك الأخرى في Google Drive</strong>. هذا المجلد يتحكم
+به حساب Google الخاص بك وهو <strong>غير مرئي أو متاح لنا</strong>؛ يقرأ التطبيق ويكتب
+نسختك الاحتياطية نيابةً عنك من جهازك. يمكنك حذف النسخة الاحتياطية في أي وقت من Google
+Drive أو بإيقاف النسخ الاحتياطي في التطبيق.</p>
+
+<hr>
+
+<h2>5. الأذونات التي قد نطلبها</h2>
+<ul>
+  <li><strong>الموقع</strong> — لوسم موقع عيادة أو زيارة تختارها. اختياري؛ ويعمل التطبيق
+  بدونه. تبقى الإحداثيات على جهازك.</li>
+  <li><strong>الكاميرا / الصور</strong> — لإضافة صور المنتجات وصورة شخصية.</li>
+  <li><strong>القياسات الحيوية (Face ID / بصمة الإصبع)</strong> — لقفل التطبيق الاختياري.
+  تُعالَج البيانات الحيوية بالكامل بواسطة نظام تشغيل جهازك ولا تُرسَل إلينا <strong>أبدًا
+  </strong>.</li>
+  <li><strong>الإشعارات</strong> — لعرض التذكيرات المحلية التي تجدولها. تُنشأ على
+  جهازك.</li>
+</ul>
+<p>يمكنك منح أيٍّ من هذه الأذونات أو سحبها من إعدادات جهازك.</p>
+
+<hr>
+
+<h2>6. خدمات الأطراف الثالثة</h2>
+<p>نعتمد على عددٍ محدود من مزوّدي الخدمة لتقديم ميزات محددة. ولكلٍّ منهم سياسة خصوصية
+خاصة:</p>
+<ul>
+  <li><strong>تسجيل الدخول بحساب Google وواجهة Google Drive</strong> — لتتمكن من تسجيل
+  الدخول بحساب Google والنسخ الاحتياطي إلى مجلد <code>appDataFolder</code> الخاص بك. يطلب
+  التطبيق نطاق <code>drive.appdata</code> فقط. —
+  <a href="https://policies.google.com/privacy">policies.google.com/privacy</a></li>
+  <li><strong>RevenueCat</strong> (إدارة الاشتراكات) — يتلقّى معرّف حساب Google الثابت
+  كمعرّفٍ للمستخدم، إضافةً إلى حالة شرائك/صلاحيتك. —
+  <a href="https://www.revenuecat.com/privacy">revenuecat.com/privacy</a></li>
+  <li><strong>Google Play Billing</strong> (المدفوعات) — يعالج مشترياتك. —
+  <a href="https://policies.google.com/privacy">policies.google.com/privacy</a></li>
+</ul>
+<p>لا نشارك مع هؤلاء المزوّدين سوى الحد الأدنى اللازم لعمل الميزة.</p>
+
+<hr>
+
+<h2 id="data-deletion-ar">7. حذف حسابك وبياناتك</h2>
+<p>يمكنك حذف بياناتك — والهوية المرتبطة بها — في أي وقت. نحن لا نحتفظ بقاعدة بيانات حسابات
+خاصة بنا؛ تعيش بياناتك في ثلاثة أماكن، وإليك كيفية إزالتها من كلٍّ منها:</p>
+<ul>
+  <li><strong>على جهازك</strong> — احذف السجلات الفردية داخل التطبيق، أو أزِل تثبيت التطبيق
+  لمحو جميع البيانات المحلية.</li>
+  <li><strong>نسختك الاحتياطية على Google Drive</strong> — أوقف النسخ الاحتياطي في
+  التطبيق، أو احذف نسخة ريب فيزيت برو الاحتياطية من Google Drive. ولأنها في Drive الخاص بك،
+  فأنت تتحكم بها مباشرة.</li>
+  <li><strong>هوية اشتراكك (RevenueCat)</strong> — عند تسجيل الدخول بحساب Google، يُنشأ
+  ملف اشتراك مرتبط بمعرّف حساب Google الخاص بك. لطلب حذف هذا الملف والبيانات المحفوظة ضمنه،
+  راسل <strong><a href="mailto:support@vangiza.nl?subject=Delete%20my%20account">support@vangiza.nl</a></strong>
+  من العنوان المرتبط بحسابك، مع جعل الموضوع "Delete my account". سنتحقق من الطلب ونحذف
+  البيانات المرتبطة خلال 30 يومًا.</li>
+</ul>
+<p>ملاحظة: قد تحتفظ Google بسجلات المشتريات التي أجريتها عبر Google Play، وقد نحتفظ بها
+نحن حيث يلزم لأغراض قانونية أو ضريبية أو محاسبية، حتى بعد حذف حسابك.</p>
+
+<hr>
+
+<h2>8. الأمان</h2>
+<p>البيانات المتبادَلة مع خدمات الأطراف الثالثة التي نستخدمها (Google و RevenueCat و
+Google Play) مشفّرة أثناء النقل (HTTPS/TLS). يمكنك إضافة قفل بيومتري اختياري للتطبيق
+لطبقة حماية إضافية على الجهاز. لا يوجد نظام آمن تمامًا، لكننا نتخذ تدابير معقولة لحماية
+معلوماتك.</p>
+
+<hr>
+
+<h2>9. الأطفال</h2>
+<p>ريب فيزيت برو أداة احترافية موجَّهة للبالغين وغير موجَّهة للأطفال دون 13 عامًا (أو الحد
+الأدنى المكافئ للعمر في ولايتك القضائية). ولا نجمع عن قصدٍ بيانات من الأطفال.</p>
+
+<hr>
+
+<h2>10. عمليات نقل البيانات الدولية</h2>
+<p>قد يعالج بعض مزوّدي الأطراف الثالثة الذين نستخدمهم (مثل Google و RevenueCat) بياناتٍ
+محدودة على بنية تحتية خارج بلدك. وحيث يلزم، نعتمد على الضمانات المناسبة التي يوفّرها هؤلاء
+المزوّدون لمثل هذه التحويلات.</p>
+
+<hr>
+
+<h2>11. حقوقك</h2>
+<p>حسب مكان إقامتك، قد تتمتع بحقوقٍ في الوصول إلى بياناتك الشخصية أو تصحيحها أو تصديرها أو
+حذفها. لممارسة هذه الحقوق، تواصل معنا عبر
+<strong><a href="mailto:support@vangiza.nl">support@vangiza.nl</a></strong>.</p>
+
+<hr>
+
+<h2>12. التغييرات على هذه السياسة</h2>
+<p>قد نُحدّث هذه السياسة من وقتٍ لآخر. وسنراجع تاريخ "آخر تحديث" أعلاه، وعند الاقتضاء،
+سنُعلمك داخل التطبيق.</p>
+
+<hr>
+
+<h2>13. تواصل معنا</h2>
+<p>أسئلة حول هذه السياسة أو بياناتك؟<br>
+<strong>VanGiza</strong> — <strong><a href="mailto:support@vangiza.nl">support@vangiza.nl</a></strong></p>
+
+</section>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  var TITLES = { en: "Privacy Policy — RepVisit Pro", ar: "سياسة الخصوصية — ريب فيزيت برو" };
+
+  // Repo base path, with any trailing "ar/" or "index.html" stripped off.
+  function repoRoot() {
+    var p = location.pathname.replace(/index\.html$/, "");
+    p = p.replace(/\/ar\/?$/, "/");
+    if (p.charAt(p.length - 1) !== "/") p += "/";
+    return p;
+  }
+
+  // Language wanted by the current URL: /ar path, ?lang=ar, or #ar.
+  function detect() {
+    var p = location.pathname.replace(/index\.html$/, "").replace(/\/+$/, "");
+    if (/\/ar$/.test(p)) return "ar";
+    if (/[?&]lang=ar(?:&|$)/.test(location.search)) return "ar";
+    if (location.hash === "#ar") return "ar";
+    return "en";
+  }
+
+  function apply(lang, updateUrl) {
+    root.setAttribute("data-lang", lang);
+    root.setAttribute("lang", lang);
+    root.setAttribute("dir", lang === "ar" ? "rtl" : "ltr");
+    document.title = TITLES[lang];
+    if (updateUrl && window.history && history.replaceState) {
+      var base = repoRoot();
+      history.replaceState(null, "", lang === "ar" ? base + "ar/" : base);
+    }
+  }
+
+  var base = repoRoot();
+  var links = {
+    en: document.querySelector('.lang-toggle a[data-set="en"]'),
+    ar: document.querySelector('.lang-toggle a[data-set="ar"]')
+  };
+  // Point links at absolute, always-valid URLs (works in new tab / no JS click).
+  if (links.en) links.en.setAttribute("href", base);
+  if (links.ar) links.ar.setAttribute("href", base + "ar/");
+
+  Object.keys(links).forEach(function (lang) {
+    var a = links[lang];
+    if (!a) return;
+    a.addEventListener("click", function (e) {
+      e.preventDefault();
+      apply(lang, true);
+      window.scrollTo(0, 0);
+    });
+  });
+
+  apply(detect(), false);
+})();
+</script>
 
 </body>
 </html>
